@@ -22,8 +22,8 @@ def rank(p):
 
 st.markdown("""
 <div style="background:linear-gradient(90deg,#6a1b9a,#0b3d91);color:white;padding:16px;border-radius:14px;text-align:center">
-<h1 style="margin:0">⚛️ ChemMaster</h1>
-<p style="margin:4px">Element Battle • Molecule Builder • Reaction Rush - Only Chemistry!</p>
+<h1 style="margin:0;color:white">⚛️ ChemMaster</h1>
+<p style="margin:4px;color:white">Element Battle • Molecule Builder • Reaction Rush - Only Chemistry!</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -87,11 +87,11 @@ if st.session_state.mode=="battle":
     st.markdown(f"### ⚔️ Element Battle - Level {st.session_state.level}")
     c1,c2,c3 = st.columns([2,1,2])
     with c1:
-        st.markdown(f'<div style="background:{b["you"]["color"]};padding:18px;border-radius:14px;text-align:center;border:3px solid #333"><h2>{b["you"]["emoji"]} {b["you"]["name"]}</h2><h1>{b["you"]["sym"]}</h1><p>{b["you"]["type"]} | Power: {b["you"]["power"]}</p><p><b>YOUR CARD</b></p></div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="background:{b["you"]["color"]};padding:18px;border-radius:14px;text-align:center;border:3px solid #333;color:black"><h2 style="color:black">{b["you"]["emoji"]} {b["you"]["name"]}</h2><h1 style="color:black">{b["you"]["sym"]}</h1><p style="color:black">{b["you"]["type"]} | Power: {b["you"]["power"]}</p><p style="color:black"><b>YOUR CARD</b></p></div>', unsafe_allow_html=True)
     with c2:
-        st.markdown("<h1 style='text-align:center;margin-top:60px'>VS</h1>", unsafe_allow_html=True)
+        st.markdown("<h1 style='text-align:center;margin-top:60px;color:black'>VS</h1>", unsafe_allow_html=True)
     with c3:
-        st.markdown(f'<div style="background:{b["enemy"]["color"]};padding:18px;border-radius:14px;text-align:center;border:3px solid #333"><h2>{b["enemy"]["emoji"]} {b["enemy"]["name"]}</h2><h1>{b["enemy"]["sym"]}</h1><p>{b["enemy"]["type"]} | Power: ???</p><p><b>ENEMY CARD</b></p></div>', unsafe_allow_html=True)
+        st.markdown(f'<div style="background:{b["enemy"]["color"]};padding:18px;border-radius:14px;text-align:center;border:3px solid #333;color:black"><h2 style="color:black">{b["enemy"]["emoji"]} {b["enemy"]["name"]}</h2><h1 style="color:black">{b["enemy"]["sym"]}</h1><p style="color:black">{b["enemy"]["type"]} | Power: ???</p><p style="color:black"><b>ENEMY CARD</b></p></div>', unsafe_allow_html=True)
     st.markdown("**Choose Your Attack:**")
     if st.button("🔥 Attack - Use Power", use_container_width=True):
         win = b["you"]["power"] >= b["enemy"]["power"]
